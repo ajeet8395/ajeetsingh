@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import Header from "@/components/header"
 import { Suspense } from "react"
 import Loading from "@/components/loading"
+import { Toaster } from "@/components/ui/toaster"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -38,6 +39,7 @@ export default function RootLayout({
               © {new Date().getFullYear()} Singh. All rights reserved.
             </footer>
           </Suspense>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
