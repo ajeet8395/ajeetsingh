@@ -1,8 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { FaBootstrap, FaCss3, FaGitAlt, FaGithub, FaHtml5, FaJs, FaReact } from "react-icons/fa";
-import { SiMongodb, SiMysql, SiTypescript } from "react-icons/si";
+import { FaBootstrap, FaCss3, FaGitAlt, FaGithub, FaHtml5, FaJs, FaReact, FaVideo } from "react-icons/fa";
+import { SiCapacitor, SiMongodb, SiMysql, SiReactquery, SiRedux, SiTypescript, SiWebrtc } from "react-icons/si";
 import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 import { VscVscode } from "react-icons/vsc";
 import { IoLogoFigma, IoLogoVercel } from "react-icons/io5";
@@ -20,6 +20,16 @@ const skillCategories = [
       { name: "CSS", icon: <FaCss3 className="text-blue-500" /> },
       { name: "Bootstrap", icon: <FaBootstrap className="text-purple-500" /> },
       { name: "Tailwind CSS", icon: <RiTailwindCssFill className="text-cyan-400" /> },
+    ],
+  },
+  {
+    title: "Real-time, Mobile & State",
+    skills: [
+      { name: "WebRTC", icon: <SiWebrtc className="text-orange-500" /> },
+      { name: "LiveKit", icon: <FaVideo className="text-blue-500" /> },
+      { name: "Capacitor", icon: <SiCapacitor className="text-sky-500" /> },
+      { name: "Redux", icon: <SiRedux className="text-purple-500" /> },
+      { name: "TanStack Query", icon: <SiReactquery className="text-red-500" /> },
     ],
   },
   {
