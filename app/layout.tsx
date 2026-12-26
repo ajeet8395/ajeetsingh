@@ -6,9 +6,14 @@ import { ThemeProvider } from "@/components/theme-provider"
 import Header from "@/components/header"
 import { Suspense } from "react"
 import Loading from "@/components/loading"
+import CursorGlow from "@/components/cursor-glow"
+import SpiderMan from "@/components/spider-man"
 import { Toaster } from "@/components/ui/toaster"
 
 const inter = Inter({ subsets: ["latin"] })
+
+// Rebuild the page at most once a day so the footer year stays current
+export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: "Ajeet Singh - Software Developer",
@@ -40,6 +45,8 @@ export default function RootLayout({
             </footer>
           </Suspense>
           <Toaster />
+          <CursorGlow />
+          <SpiderMan />
         </ThemeProvider>
       </body>
     </html>
