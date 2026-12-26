@@ -9,12 +9,13 @@ const experiences = [
     company: "VoxyLive (VL Technologies)",
     period: "June 2026 – Dec 2026",
     responsibilities: [
-      "Built features for a live streaming app on web and Android: live rooms, 1-to-1 video calls, chat and gifting.",
-      "Developed a 29-module admin panel covering live operations, user moderation, payments and analytics, with role-based access.",
-      "Integrated real-time video with LiveKit (WebRTC) and built camera face filters for web and Android.",
-      "Improved admin panel security and load behaviour: session expiry handling, script CSP, lazy-loaded images and API preconnect.",
+      "Built the VoxyLive admin panel (React, TypeScript, Vite, TanStack Table) with 29 modules, role-based access and a custom role builder.",
+      "Cut admin load time with route-level code splitting (210 lazy chunks): only 96 KB (gzip) loads at start, about 10% of total JS.",
+      "Fixed a bug where leaving the stream screen destroyed the live room, and added a Picture-in-Picture bubble so viewers keep chatting while the LiveKit connection stays alive.",
+      "Added a heat governor for face filters: in a 100-minute live test, average FPS rose from ~23 to ~30 and peak skin temperature dropped from 46.5 °C to 41.2 °C.",
+      "Handled Capacitor Android releases with the team lead, with separate SIT, UAT and production builds tested on real devices.",
     ],
-    skills: ["React", "TypeScript", "LiveKit", "WebRTC", "Capacitor", "Redux Toolkit", "TanStack Query", "Tailwind CSS"],
+    skills: ["React", "TypeScript", "Vite", "LiveKit", "WebRTC", "Capacitor", "TanStack Table", "Tailwind CSS"],
   },
   {
     title: "Software Engineer",
