@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Mail, Phone, MapPin, Linkedin, CheckCircle } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
-import { useToast } from "@/components/ui/use-toast"
+import { useToast } from "@/hooks/use-toast"
 
 export default function Contact() {
   const [formData, setFormData] = useState({
