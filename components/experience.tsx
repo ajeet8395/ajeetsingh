@@ -6,8 +6,20 @@ import { Badge } from "@/components/ui/badge";
 const experiences = [
   {
     title: "Software Engineer",
+    company: "VoxyLive (VL Technologies)",
+    period: "June 2026 – Dec 2026",
+    responsibilities: [
+      "Built features for a live streaming app on web and Android: live rooms, 1-to-1 video calls, chat and gifting.",
+      "Developed a 29-module admin panel covering live operations, user moderation, payments and analytics, with role-based access.",
+      "Integrated real-time video with LiveKit (WebRTC) and built camera face filters for web and Android.",
+      "Improved admin panel security and load behaviour: session expiry handling, script CSP, lazy-loaded images and API preconnect.",
+    ],
+    skills: ["React", "TypeScript", "LiveKit", "WebRTC", "Capacitor", "Redux Toolkit", "TanStack Query", "Tailwind CSS"],
+  },
+  {
+    title: "Software Engineer",
     company: "LegoDesk",
-    period: "June 2025 - Present",
+    period: "June 2025 – June 2026",
     responsibilities: [
       "Collaborate with designers, backend, and product teams to deliver scalable, user-centric features with smooth UI/UX.",
       "Integrate secure and efficient RESTful APIs, using React Hooks / Context API / Redux, and handle real-time data updates.",

@@ -35,9 +35,8 @@ export default function Hero() {
           </div>
 
           <p className="text-muted-foreground text-sm sm:text-base">
-            2+ years of experience as a goal-oriented software developer with experience in building web applications using modern technologies
-            like React, Next.js, and more. Seeking to leverage my technical skills to deliver exceptional user
-            experiences.
+            Software engineer with 3.5 years of experience building web and Android apps with React, TypeScript and Next.js.
+            I work on real-time video (LiveKit, WebRTC), admin dashboards and frontend performance.
           </p>
 
           <div className="flex flex-wrap gap-2 sm:gap-3">
