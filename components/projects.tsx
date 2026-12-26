@@ -9,6 +9,21 @@ import Link from "next/link";
 
 const projects = [
   {
+    title: "AI Interview Platform",
+    description:
+      "A full-stack SaaS mock interview platform with AI-generated questions and automated feedback reports for candidates.",
+    image: "",
+    tags: ["Gemini AI", "Stream SDK", "Stripe", "Arcjet", "Resend"],
+    demoUrl: "https://ai-interview-platform-ten-blond.vercel.app/",
+    githubUrl: "",
+    features: [
+      "Real-time question generation with Gemini AI",
+      "HD video calls, chat and slot-based scheduling",
+      "Subscription billing with Stripe",
+      "APIs protected with rate limiting and bot protection",
+    ],
+  },
+  {
     logo: "/weather.webp",
     title: "Modern Weather",
     description: "It displays real time weather updates, air quality, UV index, and 5-day forecasts.",
@@ -132,14 +147,20 @@ export default function Projects() {
             >
               <div className={`overflow-hidden relative h-[300px] md:h-full border-b md:border-b-0 md:border-r flex items-center justify-center ${project.title === 'Modern Weather' ? 'bg-gray-50 dark:bg-zinc-900' : ''}`}>
                 <div className={`absolute inset-0 overflow-y-auto scrollbar-hide ${project.title === 'Modern Weather' ? 'p-4 flex items-center justify-center ' : ''}`}>
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    width={800}
-                    height={1200}
-                    sizes="(min-width: 768px) 448px, 100vw"
-                    className={`${project.title === 'Modern Weather' ? 'object-contain' : 'object-cover'} w-full transition-transform duration-300 group-hover:scale-105`}
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      width={800}
+                      height={1200}
+                      sizes="(min-width: 768px) 448px, 100vw"
+                      className={`${project.title === 'Modern Weather' ? 'object-contain' : 'object-cover'} w-full transition-transform duration-300 group-hover:scale-105`}
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center bg-muted p-6 text-center text-2xl font-bold text-muted-foreground">
+                      {project.title}
+                    </div>
+                  )}
                 </div>
               </div>
 
