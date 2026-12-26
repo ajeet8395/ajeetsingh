@@ -6,13 +6,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Github, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 const projects = [
   {
     title: "AI Interview Platform",
     description:
       "A full-stack SaaS mock interview platform with AI-generated questions and automated feedback reports for candidates.",
-    image: "",
+    image: "/ai-interview.webp",
     tags: ["Gemini AI", "Stream SDK", "Stripe", "Arcjet", "Resend"],
     demoUrl: "https://ai-interview-platform-ten-blond.vercel.app/",
     githubUrl: "",
@@ -124,7 +125,12 @@ const projects = [
   },
 ];
 
+const INITIAL_COUNT = 2;
+
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_COUNT);
+
   return (
     <section id="projects" className="py-10">
       <motion.div
@@ -136,17 +142,18 @@ export default function Projects() {
         <h2 className="text-3xl font-bold mb-10">Projects</h2>
 
         <div className="grid gap-10">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="grid md:grid-cols-2 gap-6 border rounded-xl overflow-hidden group"
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+              className="grid md:grid-cols-2 gap-6 border rounded-xl overflow-hidden group transition-[box-shadow,border-color] duration-300 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10"
             >
               <div className={`overflow-hidden relative h-[300px] md:h-full border-b md:border-b-0 md:border-r flex items-center justify-center ${project.title === 'Modern Weather' ? 'bg-gray-50 dark:bg-zinc-900' : ''}`}>
-                <div className={`absolute inset-0 overflow-y-auto scrollbar-hide ${project.title === 'Modern Weather' ? 'p-4 flex items-center justify-center ' : ''}`}>
+                <div className={`absolute inset-0 overflow-y-auto scrollbar-hide ${project.title === 'Modern Weather' ? 'p-4 flex items-center justify-center ' : ''}${project.title === 'AI Interview Platform' ? 'flex items-center bg-black' : ''}`}>
                   {project.image ? (
                     <Image
                       src={project.image}
@@ -222,6 +229,12 @@ export default function Projects() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Button variant="outline" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+            {showAll ? "View less" : `View more (${projects.length - INITIAL_COUNT})`}
+          </Button>
         </div>
       </motion.div>
     </section>
