@@ -9,10 +9,10 @@ import Link from "next/link";
 
 const projects = [
   {
-    logo: "/weatherM.png",
+    logo: "/weather.webp",
     title: "Modern Weather",
     description: "It displays real time weather updates, air quality, UV index, and 5-day forecasts.",
-    image: "/weatherM.png",
+    image: "/weather.webp",
     tags: ["Next.js", "OpenweatherAPI", "TypeScript"],
     demoUrl: "https://weather-application-seven-silk.vercel.app/",
     githubUrl: "https://github.com/ajeet8395/Weather-Application",
@@ -46,7 +46,7 @@ const projects = [
     title: "IPhone",
     description:
       "This is a clone of Apple's iPhone 15 Pro website using React.js and TailwindCSS. It highlights the effective use of GSAP (Greensock Animations) and Three.js for displaying iPhone 15 Pro models in various colors and shapes.",
-    image: "/iphone.png",
+    image: "/iphone.webp",
     tags: ["ReactJS", "Tailwind CSS", "GSAP", "Three.js"],
     demoUrl: "https://iphone-website-eta.vercel.app/",
     githubUrl: "https://github.com/ajeet8395/Iphone-Website",
@@ -137,6 +137,7 @@ export default function Projects() {
                     alt={project.title}
                     width={800}
                     height={1200}
+                    sizes="(min-width: 768px) 448px, 100vw"
                     className={`${project.title === 'Modern Weather' ? 'object-contain' : 'object-cover'} w-full transition-transform duration-300 group-hover:scale-105`}
                   />
                 </div>
