@@ -101,3 +101,15 @@
     transform: rotate(7deg);
   }
 }
+
+/* Glide to a section when a menu link is clicked, unless the visitor prefers reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Leave room for the sticky header above the section being scrolled to */
+section[id] {
+  scroll-margin-top: 4rem;
+}
