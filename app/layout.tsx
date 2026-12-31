@@ -7,7 +7,7 @@ import Header from "@/components/header"
 import { Suspense } from "react"
 import Loading from "@/components/loading"
 import CursorGlow from "@/components/cursor-glow"
-import SpiderMan from "@/components/spider-man"
+import SpiderToggle from "@/components/spider-toggle"
 import { Toaster } from "@/components/ui/toaster"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -40,13 +40,13 @@ export default function RootLayout({
           <Suspense fallback={<Loading />}>
             <Header />
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">{children}</main>
-            <footer className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-muted-foreground">
+            <footer className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 text-center text-sm text-muted-foreground">
               © {new Date().getFullYear()} Singh. All rights reserved.
             </footer>
           </Suspense>
           <Toaster />
           <CursorGlow />
-          <SpiderMan />
+          <SpiderToggle />
         </ThemeProvider>
       </body>
     </html>

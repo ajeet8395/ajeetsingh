@@ -1,13 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { motion, MotionConfig } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 const experiences = [
   {
     title: "Software Engineer",
     company: "VoxyLive (VL Technologies)",
-    period: "June 2026 – Dec 2026",
+    shortName: "VoxyLive",
+    metrics: [
+      { value: "29", label: "admin panel modules" },
+      { value: "96 KB", label: "gzipped JS at start" },
+      { value: "23 → 30", label: "FPS with face filters" },
+    ],
+    period: "June 2026 – Present",
     responsibilities: [
       "Built the VoxyLive admin panel (React, TypeScript, Vite, TanStack Table) with 29 modules, role-based access and a custom role builder.",
       "Cut admin load time with route-level code splitting (210 lazy chunks): only 96 KB (gzip) loads at start, about 10% of total JS.",
@@ -20,6 +28,11 @@ const experiences = [
   {
     title: "Software Engineer",
     company: "LegoDesk",
+    shortName: "LegoDesk",
+    metrics: [
+      { value: "15%", label: "better app performance" },
+      { value: "20%", label: "faster page load" },
+    ],
     period: "June 2025 – June 2026",
     responsibilities: [
       "Collaborate with designers, backend, and product teams to deliver scalable, user-centric features with smooth UI/UX.",
@@ -32,7 +45,8 @@ const experiences = [
   {
     title: "Frontend Developer",
     company: "Techavtar",
-    period: "Aug 2024 - June 2025",
+    shortName: "Techavtar",
+    period: "Aug 2024 – June 2025",
     responsibilities: [
       "Contributed to KnectHotel, a hotel management platform with dual admin structure (Super Admin & Hotel Admin).",
       "Implemented role-based access control and dynamic dashboard interfaces for Super Admins and Hotel Administrators.",
@@ -43,6 +57,7 @@ const experiences = [
   {
     title: "Web Developer",
     company: "Fresco Web Services",
+    shortName: "Fresco",
     period: "July 2023 – Aug 2024",
     responsibilities: [
       "Developed a CMS dashboard for eDeskshaam, enhancing UI/UX and improving user interaction",
@@ -60,6 +75,7 @@ const experiences = [
   {
     title: "Frontend Developer Intern",
     company: "Solitaire Infosys",
+    shortName: "Solitaire",
     period: "Jan 2023 – June 2023",
     responsibilities: [
       "Created four interactive e-commerce websites using React.js and Bootstrap.",
@@ -77,7 +93,38 @@ const experiences = [
   },
 ];
 
+const VISIBLE_BULLETS = 3;
+
 export default function Experience() {
+  const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState<number | null>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const panels = useRef<(HTMLDivElement | null)[]>([]);
+  const [panelHeight, setPanelHeight] = useState<number>();
+
+  // The card is only as tall as the selected role
+  useEffect(() => {
+    const panel = panels.current[active];
+    if (!panel) return;
+    const observer = new ResizeObserver(() => setPanelHeight(panel.offsetHeight));
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [active]);
+
+  useEffect(() => {
+    setExpanded(null);
+  }, [active]);
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + experiences.length) % experiences.length;
+    setActive(next);
+    tabs.current[next]?.focus();
+  };
+
   return (
     <section id="experience" className="py-10">
       <motion.div
@@ -86,43 +133,138 @@ export default function Experience() {
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <h2 className="text-3xl font-bold mb-10">Experience</h2>
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-3xl font-bold">Experience</h2>
+          <p className="text-sm text-muted-foreground">{experiences.length} roles since 2023</p>
+        </div>
 
-        <div className="space-y-10">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="space-y-4"
+        <div className="grid gap-6 md:grid-cols-[220px_minmax(0,1fr)]">
+          <MotionConfig reducedMotion="user">
+            <div
+              role="tablist"
+              aria-label="Companies"
+              onKeyDown={onKeyDown}
+              className="flex min-w-0 gap-2 overflow-x-auto pb-1 md:relative md:flex-col md:self-start md:overflow-visible md:pb-0 md:before:absolute md:before:bottom-8 md:before:left-5 md:before:top-8 md:before:w-px md:before:bg-border"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between">
+              {/* Fills the rail down to the selected dot; all tabs are the same height */}
+              <span
+                aria-hidden="true"
+                className="absolute left-5 top-8 hidden w-px bg-blue-500 transition-all duration-500 motion-reduce:transition-none md:block"
+                style={{ height: `calc((100% - 4rem) * ${active / (experiences.length - 1)})` }}
+              />
+
+              {experiences.map((exp, index) => (
+                <button
+                  key={exp.company}
+                  ref={(el) => {
+                    tabs.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`experience-tab-${index}`}
+                  aria-selected={active === index}
+                  aria-controls={`experience-panel-${index}`}
+                  tabIndex={active === index ? 0 : -1}
+                  onClick={() => setActive(index)}
+                  className={cn(
+                    "relative shrink-0 rounded-lg px-4 py-3 text-left md:pl-11 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500",
+                    active === index ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {active === index && (
+                    <motion.span
+                      layoutId="experience-highlight"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-blue-500/10"
+                    />
+                  )}
+                  {/* Timeline dot, centred on the rail */}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute left-[13px] top-1/2 hidden h-[15px] w-[15px] -translate-y-1/2 rounded-full border-2 transition-all duration-300 md:block",
+                      active === index
+                        ? "border-blue-500 bg-blue-500 ring-4 ring-blue-500/20"
+                        : index < active
+                          ? "border-blue-500 bg-background"
+                          : "border-border bg-background"
+                    )}
+                  />
+                  <span className="relative block font-semibold">{exp.shortName}</span>
+                  <span className="relative block text-xs text-muted-foreground">{exp.period}</span>
+                </button>
+              ))}
+            </div>
+          </MotionConfig>
+
+          {/* Panels share one grid cell; the box follows the height of the selected one */}
+          <div
+                className="grid min-w-0 self-start overflow-hidden"
+            style={{ height: panelHeight }}
+          >
+            {experiences.map((exp, index) => (
+              <div
+                key={exp.company}
+                ref={(el) => {
+                  panels.current[index] = el;
+                }}
+                role="tabpanel"
+                id={`experience-panel-${index}`}
+                aria-labelledby={`experience-tab-${index}`}
+                className={cn(
+                  "space-y-5 self-start rounded-xl border bg-card p-6 transition-[opacity,transform,visibility] duration-200 [grid-area:1/1] motion-reduce:transition-none",
+                  active === index ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
+                )}
+              >
                 <div>
                   <h3 className="text-xl font-semibold">{exp.title}</h3>
-                  <p className="text-muted-foreground">{exp.company}</p>
+                  <p className="text-blue-600 dark:text-blue-400">{exp.company}</p>
+                  <p className="text-sm text-muted-foreground">{exp.period}</p>
                 </div>
-                <p className="text-sm text-muted-foreground">{exp.period}</p>
-              </div>
 
-              <ul className="list-disc pl-5 space-y-2">
-                {exp.responsibilities.map((resp, idx) => (
-                  <li key={idx} className="text-sm">
-                    {resp}
-                  </li>
-                ))}
-              </ul>
+                {"metrics" in exp && exp.metrics && (
+                  <dl className="flex flex-wrap gap-x-8 gap-y-3 border-y py-4">
+                    {exp.metrics.map((metric) => (
+                      <div key={metric.label} className="flex flex-col-reverse">
+                        <dt className="text-xs text-muted-foreground">{metric.label}</dt>
+                        <dd className="text-2xl font-bold tabular-nums">{metric.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
 
-              <div className="flex flex-wrap gap-2">
-                {exp.skills.map((skill, idx) => (
-                  <Badge key={idx} variant="outline">
-                    {skill}
-                  </Badge>
-                ))}
+                <ul className="list-disc space-y-2 pl-5 marker:text-blue-500">
+                  {exp.responsibilities.map((resp, i) => (
+                    <li
+                      key={resp}
+                      className={cn("text-sm", i >= VISIBLE_BULLETS && expanded !== index && "hidden")}
+                    >
+                      {resp}
+                    </li>
+                  ))}
+                </ul>
+
+                {exp.responsibilities.length > VISIBLE_BULLETS && (
+                  <button
+                    type="button"
+                    aria-expanded={expanded === index}
+                    onClick={() => setExpanded(expanded === index ? null : index)}
+                    className="rounded text-sm font-medium text-blue-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400"
+                  >
+                    {expanded === index ? "Show less" : `Show more (${exp.responsibilities.length - VISIBLE_BULLETS})`}
+                  </button>
+                )}
+
+                <div className="flex flex-wrap gap-2">
+                  {exp.skills.map((skill) => (
+                    <Badge key={skill} variant="outline">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
               </div>
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </motion.div>
     </section>

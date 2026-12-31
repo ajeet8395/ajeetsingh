@@ -80,3 +80,36 @@
   animation: gradient 4s ease infinite;
   background-size: 200% 200%;
 }
+
+.spider-leg {
+  transform-origin: 0 0;
+}
+
+.spider[data-walking="true"] .spider-leg {
+  animation: spider-step 0.28s ease-in-out infinite alternate;
+}
+
+.spider[data-walking="true"] .spider-leg-late {
+  animation-delay: -0.28s;
+}
+
+@keyframes spider-step {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* Glide to a section when a menu link is clicked, unless the visitor prefers reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Leave room for the sticky header above the section being scrolled to */
+section[id] {
+  scroll-margin-top: 4rem;
+}
